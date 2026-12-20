@@ -63,41 +63,35 @@ current permissions first, then what you can do with it.
 
 ### 1 · User
 
-Pick a colleague and see their permissions on every mailbox. From there:
+Pick a colleague and see their permissions on every mailbox. Then:
 
--   **Give permissions on several mailboxes** (onboarding), for example Full Access + Send As
-    on info, planning and warehouse in one go. Existing permissions are skipped
--   **Copy permissions** to a colleague
--   **Remove permissions** on the mailboxes you pick
--   **Remove permissions on other people's calendars**
--   **Offboarding wizard**: forward mail, Full Access for a colleague, automatic reply,
-    convert to a shared mailbox, hide from the address book, then remove the user from other
-    mailboxes and calendars. One plan, one confirmation
+-   **Onboarding**: give permissions on several mailboxes in one go
+-   **Copy permissions** from this colleague to another colleague
+-   **Remove permissions** on the mailboxes you pick, all in one go
+-   **Remove calendar permissions** on all other people's calendars
+-   **Offboarding wizard**: forward, auto-reply, convert, clean up
 
 ### 2 · Mailbox
 
-Pick a mailbox and see who has which permission. From there:
+Pick a mailbox and see who has which permission. Then:
 
--   Add or remove **Send As**, **Send on Behalf** and **Full Access** (with an AutoMapping choice)
--   **Calendar permissions**, from free/busy up to Editor and Delegate (incl. private items)
--   **Keep sent items** of Send As / Send on Behalf in the shared mailbox itself
--   **Clean up**: all permissions of one user, or everyone's permissions (incl. deleted accounts)
+-   **Send As**, **Send on Behalf** and **Full Access**: add or remove them
+-   **Calendar permissions**: from free/busy up to Editor or Delegate
+-   **Keep sent items** of Send As / Send on Behalf in the mailbox
+-   **Clean up**: remove one user's permissions, or everyone's at once
 
 ### 3–7 · Checks and organization
 
--   **Forwarding overview**: mailbox forwarding and inbox rules, external addresses flagged
--   **Export all permissions** of all mailboxes to CSV
--   **Clean up leftovers of deleted accounts** across all mailboxes
--   **Create a shared mailbox** with users, permissions and sent-items setting in one go
--   **Send From Alias** on/off for the whole organization, with the current state in the menu
+-   **Forwarding overview**: forwards + inbox rules, external flagged
+-   **Export all permissions** of every mailbox in the tenant to CSV
+-   **Clean up leftovers** of deleted accounts across all mailboxes
+-   **Create a shared mailbox** with users and permissions in one go
+-   **Send From Alias** on/off for the whole tenant, state in menu
 
 ### 8–9 · SharePoint Online
 
--   **Set a site homepage**: pick a site (full URL, or search all sites), see the current
-    homepage, choose a modern page or document library, preview, confirm
--   **Reset unique permissions** in a library: a quick scan finds only the items with unique
-    permissions, saves that list to CSV, then resets them in batches with automatic retry on
-    throttling. Optionally resets the library itself too
+-   **Set a site homepage**: pick a page or library, preview, confirm
+-   **Reset unique permissions** in a library, in batches, with a CSV
 
 ------------------------------------------------------------------------
 
