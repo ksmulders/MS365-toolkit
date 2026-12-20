@@ -92,12 +92,11 @@ Pick a mailbox and see who has which permission. Then:
 
 ## 🛡 Safe by design
 
--   Nothing changes without a preview and a typed `YES` / `JA`
--   Before a bulk removal, a CSV of what is about to go is saved, so you can restore it
--   Every action (OK, failed or cancelled) is logged with date, admin and result
--   Permissions of deleted accounts are only removed when they are real orphaned SIDs,
-    never because a lookup happened to fail
--   Tenant-wide data is re-read before a bulk change, so you never act on stale data
+-   Nothing ever changes without a preview and a typed `YES` / `JA`
+-   Before a bulk removal, a CSV is saved so you can restore it
+-   Every action, also failed or cancelled ones, lands in the log
+-   Only truly orphaned SIDs of deleted accounts are ever removed
+-   Tenant data is always re-read fresh right before a bulk change
 
 ------------------------------------------------------------------------
 
@@ -129,19 +128,18 @@ Pick a mailbox and see who has which permission. Then:
 
 ## 🔐 Sign-in
 
-**Exchange Online** uses Microsoft's built-in Exchange Online PowerShell app:
-no app registration needed. With `-LoginMethod Auto` the order is
-Browser → NoWAM (browser without the Windows broker) → DeviceCode.
-Without a graphical session (SSH, Linux without desktop) it goes straight to device code.
+**Exchange Online** uses Microsoft's built-in Exchange Online PowerShell app, so no app registration\
+is needed. With `-LoginMethod Auto` it tries Browser, then NoWAM (browser without Windows broker),\
+then DeviceCode. Without a graphical session (SSH, or Linux without a desktop) it uses device code.
 
-**SharePoint Online** uses PnP.PowerShell, which requires **your own Entra ID app
-registration** (since September 2024). Create it once:
+**SharePoint Online** uses PnP.PowerShell. Since September 2024, this requires **your own Entra ID**\
+**app registration**. You only need to create it once, in a PowerShell 7 window, with this command:
 
 ``` powershell
 Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "PnP PowerShell" -Tenant contoso.onmicrosoft.com -Interactive
 ```
 
-Pass its Client ID with `-ClientId`, or set it once so you are never asked again:
+Pass its Client ID with `-ClientId`, or save it once as an environment variable so you are never asked:
 
 ``` powershell
 [Environment]::SetEnvironmentVariable('ENTRAID_APP_ID', '<client-id>', 'User')
@@ -183,22 +181,20 @@ All files go to `-LogFolder` (default `Downloads`).
 
 ## 🌍 Translations
 
-Every text lives in [`Translations.psd1`](Translations.psd1): an `EN` block and an `NL`
-block with the same keys. Keep the `{0}`, `{1}` placeholders. A key missing in NL falls back
-to EN.
+Every text of the toolkit lives in one file, [`Translations.psd1`](Translations.psd1): an `EN` block and an\
+`NL` block with the same keys. Keep the `{0}`, `{1}` placeholders. A key missing in NL falls back to EN.
 
-To add a language, copy the `EN` block, rename it (e.g. `DE`), translate it and add the code
-to the `-Language` `ValidateSet` in `M365AdminToolkit.ps1`.
+To add a language, copy the `EN` block, rename it (for example to `DE`) and translate every text.\
+Then add the new code to the `-Language` `ValidateSet` in `M365AdminToolkit.ps1` to start using it.
 
 ------------------------------------------------------------------------
 
 ## ⚙ Requirements
 
--   PowerShell 7+ (PnP.PowerShell 3.x needs 7.4 or newer); Windows, macOS or Linux
--   ExchangeOnlineManagement 3.10.1+ and PnP.PowerShell (installed by the script)
--   An Entra ID app registration for the SharePoint tasks
--   Exchange Administrator and/or SharePoint Administrator role
-    (site owner is enough for one site when you enter its full URL)
+-   PowerShell 7+ on Windows, macOS or Linux (7.4+ for SharePoint)
+-   ExchangeOnlineManagement and PnP.PowerShell, installed for you
+-   Your own Entra ID app registration for the SharePoint tasks
+-   Exchange and/or SharePoint Administrator role, or site owner
 
 ------------------------------------------------------------------------
 
@@ -206,14 +202,12 @@ to the `-Language` `ValidateSet` in `M365AdminToolkit.ps1`.
 
 ### v0.9.0 – First public release (beta)
 
--   One script with one menu, organized around users, mailboxes, checks and SharePoint
--   New user screen: onboarding, copy, remove, calendar clean-up and offboarding in one place
--   Offboarding wizard also removes the user's permissions on other people's calendars
--   Start animation (skip with any key or `-NoIntro`)
+-   One script with one menu: users, mailboxes, checks, SharePoint
+-   New user screen with onboarding, copy, removal and offboarding
+-   Offboarding also removes rights on other people's calendars
+-   Hacker-style start animation, skip with any key or `-NoIntro`
 
-This project continues and replaces
-[EXORightsManager](https://github.com/ksmulders/EXORightsManager),
-[SPOHomeManager](https://github.com/ksmulders/SPOHomeManager) and SPOResetUniquePermissions.
+This project continues and replaces [EXORightsManager](https://github.com/ksmulders/EXORightsManager), [SPOHomeManager](https://github.com/ksmulders/SPOHomeManager) and SPOResetUniquePermissions.
 
 ------------------------------------------------------------------------
 
