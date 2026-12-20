@@ -6,19 +6,15 @@
 ![Languages](https://img.shields.io/badge/UI-NL%20%7C%20EN-orange.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
-An interactive PowerShell toolkit for Microsoft 365 admins, in\
-Dutch and English. One script, one menu: onboard and offboard\
-colleagues, manage mailbox and calendar permissions, run checks\
-and fix SharePoint settings, without remembering a single cmdlet.
+An interactive PowerShell toolkit for Microsoft 365 admins, in Dutch and English. One script, one\
+menu: onboard and offboard colleagues, manage mailbox and calendar permissions, run security checks\
+and fix SharePoint settings, without having to remember a single cmdlet. Every change asks for a\
+typed confirmation first and is written to a CSV audit log, so you always know who changed what.
 
-Every change asks for a typed confirmation and is logged to CSV.
-
-> **About this project:** a hobby project, built with help from AI.\
-> It started as a way to make onboarding and offboarding colleagues\
-> in our own organization quick and consistent: the right mailboxes\
-> for a new colleague in one go, a clean exit when someone leaves.\
-> It is shared as-is, in case it helps other admins too. Please test\
-> it on a test account first; issues and pull requests are welcome.
+> **About this project:** a hobby project, built with the help of AI. It started out as a way to make\
+> onboarding and offboarding of colleagues in our own organization quick and consistent: the right\
+> mailboxes for a new colleague in one go, and a clean exit when someone leaves. It is shared as-is\
+> in case it helps other admins too. Test it on a test account first; issues and PRs are welcome.
 
 Made by Koen Smulders in the Netherlands.
 
@@ -32,11 +28,8 @@ cd MS365-toolkit
 pwsh -File .\M365AdminToolkit.ps1
 ```
 
-That's it.
-
-Missing modules (`ExchangeOnlineManagement`, `PnP.PowerShell`)\
-are installed for the current user. After a short start animation\
-(any key skips it), you pick NL or EN and land in the main menu.
+That's it. Missing modules (`ExchangeOnlineManagement`, `PnP.PowerShell`) are installed for the\
+current user. After a short start animation (any key skips it), you pick NL or EN and you're in.
 
 > Download the **whole** repository: the script needs `lib/` and `Translations.psd1`.
 
